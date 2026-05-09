@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "photo-shiori",
+    "name": "写真しおり",
     "slug": "photo-shiori",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -11,16 +11,22 @@
     "splash": {
       "image": "./assets/images/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#FAF7F0"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mrt168.photoshiori",
+      "infoPlist": {
+        "NSCameraUsageDescription": "本のページを撮影して、しおりとして保存するために使用します。",
+        "NSPhotoLibraryUsageDescription": "本のページの写真を選び、しおりとして保存するために使用します。"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#FAF7F0"
       },
+      "package": "com.mrt168.photoshiori",
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
@@ -30,7 +36,19 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "本のページの写真を選び、しおりとして保存するために使用します。"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "本のページを撮影して、しおりとして保存するために使用します。"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
